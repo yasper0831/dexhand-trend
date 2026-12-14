@@ -5510,5 +5510,176 @@
   "platform": "小红书",
   "href": "https://www.xiaohongshu.com/explore/6b1a42d3000000000a03e079?xsec_token=AB-k4ctKKKHFIK06Z6zomflONf1bNgmW-YXhlTc4UmO9o=&xsec_source=pc_search",
   "note": "视频"
+ },
+ "x:2132000448815190220": {
+  "images": [
+   {
+    "src": "/media/x-2132000448815190220-0.webp",
+    "w": 960,
+    "h": 1200,
+    "video": true
+   }
+  ],
+  "author": "@wengmister",
+  "platform": "X",
+  "href": "https://x.com/wengmister/status/2132000448815190220"
+ },
+ "x:2132147763894943846": {
+  "images": [
+   {
+    "src": "/media/x-2132147763894943846-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@Lingxiao234",
+  "platform": "X",
+  "href": "https://x.com/Lingxiao234/status/2132147763894943846"
+ },
+ "x:2131645372976029915": {
+  "images": [
+   {
+    "src": "/media/x-2131645372976029915-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@IlirAliu_",
+  "platform": "X",
+  "href": "https://x.com/IlirAliu_/status/2131645372976029915"
+ },
+ "x:2131779023445594551": {
+  "images": [
+   {
+    "src": "/media/x-2131779023445594551-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@Curr_Robotics",
+  "platform": "X",
+  "href": "https://x.com/Curr_Robotics/status/2131779023445594551"
+ },
+ "x:2131353565461647379": {
+  "images": [
+   {
+    "src": "/media/x-2131353565461647379-0.webp",
+    "w": 1000,
+    "h": 524,
+    "video": false
+   }
+  ],
+  "author": "@vintcessun",
+  "platform": "X",
+  "href": "https://x.com/vintcessun/status/2131353565461647379"
+ },
+ "x:2132099330278408399": {
+  "images": [
+   {
+    "src": "/media/x-2132099330278408399-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@LeoKharon",
+  "platform": "X",
+  "href": "https://x.com/LeoKharon/status/2132099330278408399"
+ },
+ "x:2132084411176812968": {
+  "images": [
+   {
+    "src": "/media/x-2132084411176812968-0.webp",
+    "w": 720,
+    "h": 720,
+    "video": true
+   }
+  ],
+  "author": "@l_w_lorenzen",
+  "platform": "X",
+  "href": "https://x.com/l_w_lorenzen/status/2132084411176812968"
+ },
+ "x:2131612590174241009": {
+  "images": [
+   {
+    "src": "/media/x-2131612590174241009-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@fnzhan0507",
+  "platform": "X",
+  "href": "https://x.com/fnzhan0507/status/2131612590174241009"
+ },
+ "arxiv:2612.16579": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.16579.webp",
+    "w": 823,
+    "h": 154
+   }
+  ],
+  "author": "Liang, Wolin 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.16579",
+  "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "xhs:6b1e0f15000000000d005e99": {
+  "images": [
+   {
+    "src": "/media/xhs-6b1e0f15000000000d005e99.webp",
+    "w": 1000,
+    "h": 1335
+   }
+  ],
+  "author": "大章鱼哥",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b1e0f15000000000d005e99?xsec_token=ABCXcKKLZXsvEpaglRYPktedke5yMtsvtsnzbuKkE-MHI=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b1e2315000000001600ada9": {
+  "images": [
+   {
+    "src": "/media/xhs-6b1e2315000000001600ada9.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "author": "RoboHub",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b1e2315000000001600ada9?xsec_token=ABCXcKKLZXsvEpaglRYPkteU235vBh0w_ntU542uKq3HM=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b1e52be0000000013004be1": {
+  "images": [
+   {
+    "src": "/media/xhs-6b1e52be0000000013004be1.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "author": "具身释界",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b1e52be0000000013004be1?xsec_token=ABCXcKKLZXsvEpaglRYPkteZ4ON_-kB7TQjB9vWTAE8SU=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b1e5f3a0000000015027752": {
+  "images": [
+   {
+    "src": "/media/xhs-6b1e5f3a0000000015027752.webp",
+    "w": 964,
+    "h": 720
+   }
+  ],
+  "author": "吃饭摸鱼睡觉",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b1e5f3a0000000015027752?xsec_token=ABCXcKKLZXsvEpaglRYPkteQbyhC66xUgXaytcLntZ7qE=&xsec_source=pc_search",
+  "note": "视频"
  }
 }
