@@ -5681,5 +5681,307 @@
   "platform": "小红书",
   "href": "https://www.xiaohongshu.com/explore/6b1e5f3a0000000015027752?xsec_token=ABCXcKKLZXsvEpaglRYPkteQbyhC66xUgXaytcLntZ7qE=&xsec_source=pc_search",
   "note": "视频"
+ },
+ "arxiv:2612.17795": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.17795.webp",
+    "w": 1000,
+    "h": 310
+   }
+  ],
+  "author": "Goler, Jack 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.17795",
+  "title": "Hide, Erase, or Replace? An Empirical Study of Cross-Gripper Policy Transfer",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "arxiv:2612.17766": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.17766.webp",
+    "w": 268,
+    "h": 209
+   }
+  ],
+  "author": "Khan, Zeeshan 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.17766",
+  "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "x:2132546412701524046": {
+  "images": [
+   {
+    "src": "/media/x-2132546412701524046-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@XynovaRobotics",
+  "platform": "X",
+  "href": "https://x.com/XynovaRobotics/status/2132546412701524046"
+ },
+ "x:2132490907228266697": {
+  "images": [
+   {
+    "src": "/media/x-2132490907228266697-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": false
+   }
+  ],
+  "author": "@IJspI",
+  "platform": "X",
+  "href": "https://x.com/IJspI/status/2132490907228266697"
+ },
+ "x:2132587184561807454": {
+  "images": [
+   {
+    "src": "/media/x-2132587184561807454-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": false
+   },
+   {
+    "src": "/media/x-2132587184561807454-1.webp",
+    "w": 1000,
+    "h": 562,
+    "video": false
+   }
+  ],
+  "author": "@ShijieResearch",
+  "platform": "X",
+  "href": "https://x.com/ShijieResearch/status/2132587184561807454"
+ },
+ "x:2132288640650740122": {
+  "images": [
+   {
+    "src": "/media/x-2132288640650740122-0.webp",
+    "w": 446,
+    "h": 448,
+    "video": false
+   }
+  ],
+  "author": "@Mooooon1949",
+  "platform": "X",
+  "href": "https://x.com/Mooooon1949/status/2132288640650740122"
+ },
+ "x:2132310032125698146": {
+  "images": [
+   {
+    "src": "/media/x-2132310032125698146-0.webp",
+    "w": 480,
+    "h": 600,
+    "video": true
+   }
+  ],
+  "author": "@VedaAI00",
+  "platform": "X",
+  "href": "https://x.com/VedaAI00/status/2132310032125698146"
+ },
+ "x:2132422851546468784": {
+  "images": [
+   {
+    "src": "/media/x-2132422851546468784-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@Zilun_HE",
+  "platform": "X",
+  "href": "https://x.com/Zilun_HE/status/2132422851546468784"
+ },
+ "x:2132509570153226362": {
+  "images": [
+   {
+    "src": "/media/x-2132509570153226362-0.webp",
+    "w": 900,
+    "h": 1200,
+    "video": false
+   }
+  ],
+  "author": "@gandhipriyeshv",
+  "platform": "X",
+  "href": "https://x.com/gandhipriyeshv/status/2132509570153226362"
+ },
+ "x:2132390470185594939": {
+  "images": [
+   {
+    "src": "/media/x-2132390470185594939-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@RemiCadene",
+  "platform": "X",
+  "href": "https://x.com/RemiCadene/status/2132390470185594939"
+ },
+ "x:2132462364175794327": {
+  "images": [
+   {
+    "src": "/media/x-2132462364175794327-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@LeoKharon",
+  "platform": "X",
+  "href": "https://x.com/LeoKharon/status/2132462364175794327"
+ },
+ "x:2132575616285442557": {
+  "images": [
+   {
+    "src": "/media/x-2132575616285442557-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@XinyueZhuXY",
+  "platform": "X",
+  "href": "https://x.com/XinyueZhuXY/status/2132575616285442557"
+ },
+ "x:2132538935670952121": {
+  "images": [
+   {
+    "src": "/media/x-2132538935670952121-0.webp",
+    "w": 1000,
+    "h": 1000,
+    "video": true
+   }
+  ],
+  "author": "@ankurhandos",
+  "platform": "X",
+  "href": "https://x.com/ankurhandos/status/2132538935670952121"
+ },
+ "x:2132460600047370705": {
+  "images": [
+   {
+    "src": "/media/x-2132460600047370705-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@Tanner__Gilbert",
+  "platform": "X",
+  "href": "https://x.com/Tanner__Gilbert/status/2132460600047370705"
+ },
+ "x:2132584109725594040": {
+  "images": [
+   {
+    "src": "/media/x-2132584109725594040-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132584109725594040"
+ },
+ "x:2132584531110830251": {
+  "images": [
+   {
+    "src": "/media/x-2132584531110830251-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132584531110830251"
+ },
+ "x:2132584710765203793": {
+  "images": [
+   {
+    "src": "/media/x-2132584710765203793-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132584710765203793"
+ },
+ "x:2132585090517540916": {
+  "images": [
+   {
+    "src": "/media/x-2132585090517540916-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132585090517540916"
+ },
+ "x:2132586902306115688": {
+  "images": [
+   {
+    "src": "/media/x-2132586902306115688-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132586902306115688"
+ },
+ "x:2132587025182450015": {
+  "images": [
+   {
+    "src": "/media/x-2132587025182450015-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@MeckaAI",
+  "platform": "X",
+  "href": "https://x.com/MeckaAI/status/2132587025182450015"
+ },
+ "x:2132423724288954448": {
+  "images": [
+   {
+    "src": "/media/x-2132423724288954448-0.webp",
+    "w": 877,
+    "h": 231,
+    "video": false
+   },
+   {
+    "src": "/media/x-2132423724288954448-1.webp",
+    "w": 472,
+    "h": 906,
+    "video": false
+   }
+  ],
+  "author": "@ThreadooorDAO",
+  "platform": "X",
+  "href": "https://x.com/ThreadooorDAO/status/2132423724288954448"
+ },
+ "x:2132495578273624444": {
+  "images": [
+   {
+    "src": "/media/x-2132495578273624444-0.webp",
+    "w": 840,
+    "h": 1200,
+    "video": false
+   }
+  ],
+  "author": "@ZhuLingxuan",
+  "platform": "X",
+  "href": "https://x.com/ZhuLingxuan/status/2132495578273624444"
  }
 }
