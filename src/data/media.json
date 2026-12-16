@@ -5983,5 +5983,230 @@
   "author": "@ZhuLingxuan",
   "platform": "X",
   "href": "https://x.com/ZhuLingxuan/status/2132495578273624444"
+ },
+ "x:2132761486321914076": {
+  "images": [
+   {
+    "src": "/media/x-2132761486321914076-1.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@10xmylife",
+  "platform": "X",
+  "href": "https://x.com/10xmylife/status/2132761486321914076"
+ },
+ "x:2132894316800647406": {
+  "images": [
+   {
+    "src": "/media/x-2132894316800647406-0.webp",
+    "w": 1000,
+    "h": 616,
+    "video": true
+   }
+  ],
+  "author": "@HaoZhe1451",
+  "platform": "X",
+  "href": "https://x.com/HaoZhe1451/status/2132894316800647406"
+ },
+ "x:2132945634546385227": {
+  "images": [
+   {
+    "src": "/media/x-2132945634546385227-0.webp",
+    "w": 640,
+    "h": 360,
+    "video": true
+   }
+  ],
+  "author": "@SM_Robotics",
+  "platform": "X",
+  "href": "https://x.com/SM_Robotics/status/2132945634546385227"
+ },
+ "x:2132845806172414366": {
+  "images": [
+   {
+    "src": "/media/x-2132845806172414366-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@HanYangDSCH",
+  "platform": "X",
+  "href": "https://x.com/HanYangDSCH/status/2132845806172414366"
+ },
+ "x:2132959089391247430": {
+  "images": [
+   {
+    "src": "/media/x-2132959089391247430-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@HaoruXue",
+  "platform": "X",
+  "href": "https://x.com/HaoruXue/status/2132959089391247430"
+ },
+ "x:2132914949769060786": {
+  "images": [
+   {
+    "src": "/media/x-2132914949769060786-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@GroundedSI",
+  "platform": "X",
+  "href": "https://x.com/GroundedSI/status/2132914949769060786"
+ },
+ "x:2132914951778181475": {
+  "images": [
+   {
+    "src": "/media/x-2132914951778181475-0.webp",
+    "w": 1000,
+    "h": 657,
+    "video": true
+   }
+  ],
+  "author": "@GroundedSI",
+  "platform": "X",
+  "href": "https://x.com/GroundedSI/status/2132914951778181475"
+ },
+ "x:2132777691476893913": {
+  "images": [
+   {
+    "src": "/media/x-2132777691476893913-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@boosterobotics",
+  "platform": "X",
+  "href": "https://x.com/boosterobotics/status/2132777691476893913"
+ },
+ "x:2132813969282985994": {
+  "images": [
+   {
+    "src": "/media/x-2132813969282985994-0.webp",
+    "w": 1000,
+    "h": 525,
+    "video": false
+   }
+  ],
+  "author": "@pslabAI",
+  "platform": "X",
+  "href": "https://x.com/pslabAI/status/2132813969282985994"
+ },
+ "arxiv:2612.21537": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.21537.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "author": "Sun, Haiyang 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.21537",
+  "title": "DexMem: Powering Dexterity with Visual and Tactile Memory",
+  "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "caption": "论文首图"
+ },
+ "arxiv:2612.22550": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.22550.webp",
+    "w": 1000,
+    "h": 737
+   }
+  ],
+  "author": "Risi, Davide 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.22550",
+  "title": "Agentic Controller Design from Quantitative and Natural-Language Feedback",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "xhs:6b20f76a000000002903c00e": {
+  "images": [
+   {
+    "src": "/media/xhs-6b20f76a000000002903c00e.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "author": "已思考153秒",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b20f76a000000002903c00e?xsec_token=ABi21Z4B65VcvXhGL5LBbdKW875uzckzLJEeOy-TXnuig=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b20fa32000000000c00e2ea": {
+  "images": [
+   {
+    "src": "/media/xhs-6b20fa32000000000c00e2ea.webp",
+    "w": 1000,
+    "h": 750
+   }
+  ],
+  "author": "硅基漫步",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b20fa32000000000c00e2ea?xsec_token=ABi21Z4B65VcvXhGL5LBbdKRUVmtA73SwyiNjyYqeHctg=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b2111e0000000001100e7ac": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2111e0000000001100e7ac.webp",
+    "w": 1000,
+    "h": 750
+   }
+  ],
+  "author": "泥土味",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2111e0000000001100e7ac?xsec_token=ABYTAYQd28_MGWT8QLxLt_sEUgxPTzGukeaaLwi0fgZxg=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b212a42000000000f02bc48": {
+  "images": [
+   {
+    "src": "/media/xhs-6b212a42000000000f02bc48.webp",
+    "w": 1000,
+    "h": 749
+   }
+  ],
+  "author": "于超 THU",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b212a42000000000f02bc48?xsec_token=ABYTAYQd28_MGWT8QLxLt_sHn234zjNfuyv-FVXwOaRxE=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b216f060000000015025f78": {
+  "images": [
+   {
+    "src": "/media/xhs-6b216f060000000015025f78.webp",
+    "w": 1000,
+    "h": 615
+   }
+  ],
+  "author": "hzJack",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b216f060000000015025f78?xsec_token=ABYTAYQd28_MGWT8QLxLt_sK2pFroXXHjPazxjplHhOuA=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b217a240000000013005f4c": {
+  "images": [
+   {
+    "src": "/media/xhs-6b217a240000000013005f4c.webp",
+    "w": 1000,
+    "h": 750
+   }
+  ],
+  "author": "梁志烜 Zhixuan Liang",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b217a240000000013005f4c?xsec_token=ABYTAYQd28_MGWT8QLxLt_sCGOVSB_3OwtxpBr2rpbgdM=&xsec_source=pc_search",
+  "note": "视频"
  }
 }
