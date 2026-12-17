@@ -6208,5 +6208,192 @@
   "platform": "小红书",
   "href": "https://www.xiaohongshu.com/explore/6b217a240000000013005f4c?xsec_token=ABYTAYQd28_MGWT8QLxLt_sCGOVSB_3OwtxpBr2rpbgdM=&xsec_source=pc_search",
   "note": "视频"
+ },
+ "x:2133228470138544429": {
+  "images": [
+   {
+    "src": "/media/x-2133228470138544429-0.webp",
+    "w": 960,
+    "h": 892,
+    "video": false
+   }
+  ],
+  "author": "@KarlPertsch",
+  "platform": "X",
+  "href": "https://x.com/KarlPertsch/status/2133228470138544429"
+ },
+ "x:2133184009177858542": {
+  "images": [
+   {
+    "src": "/media/x-2133184009177858542-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": false
+   }
+  ],
+  "author": "@WJWYZTB",
+  "platform": "X",
+  "href": "https://x.com/WJWYZTB/status/2133184009177858542"
+ },
+ "x:2133232181715796210": {
+  "images": [
+   {
+    "src": "/media/x-2133232181715796210-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@leo_chenghui",
+  "platform": "X",
+  "href": "https://x.com/leo_chenghui/status/2133232181715796210"
+ },
+ "x:2133037511975072140": {
+  "images": [
+   {
+    "src": "/media/x-2133037511975072140-0.webp",
+    "w": 960,
+    "h": 540,
+    "video": true
+   }
+  ],
+  "author": "@niluooooo",
+  "platform": "X",
+  "href": "https://x.com/niluooooo/status/2133037511975072140"
+ },
+ "x:2133217859098841534": {
+  "images": [
+   {
+    "src": "/media/x-2133217859098841534-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@physical_int",
+  "platform": "X",
+  "href": "https://x.com/physical_int/status/2133217859098841534"
+ },
+ "x:2132960184649793930": {
+  "images": [
+   {
+    "src": "/media/x-2132960184649793930-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@yuewang314",
+  "platform": "X",
+  "href": "https://x.com/yuewang314/status/2132960184649793930"
+ },
+ "x:2132960237024153796": {
+  "images": [
+   {
+    "src": "/media/x-2132960237024153796-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@yuewang314",
+  "platform": "X",
+  "href": "https://x.com/yuewang314/status/2132960237024153796"
+ },
+ "x:2132960251121107274": {
+  "images": [
+   {
+    "src": "/media/x-2132960251121107274-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@yuewang314",
+  "platform": "X",
+  "href": "https://x.com/yuewang314/status/2132960251121107274"
+ },
+ "arxiv:2612.23185": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.23185.webp",
+    "w": 1000,
+    "h": 569
+   }
+  ],
+  "author": "Shen, Weijie 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.23185",
+  "title": "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "arxiv:2612.24835": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.24835.webp",
+    "w": 1000,
+    "h": 380
+   }
+  ],
+  "author": "Ku, Pingxin 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.24835",
+  "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "arxiv:2612.23979": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.23979.webp",
+    "w": 1000,
+    "h": 280
+   }
+  ],
+  "author": "Wang, Zihao 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.23979",
+  "title": "UViP: Learning Action-Aligned Sensor Utility for Adaptive Visuotactile Manipulation",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文首图"
+ },
+ "xhs:6b224308000000000a03cc80": {
+  "images": [
+   {
+    "src": "/media/xhs-6b224308000000000a03cc80.webp",
+    "w": 1000,
+    "h": 748
+   }
+  ],
+  "author": "卧雪Bowen",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b224308000000000a03cc80?xsec_token=AB8wnUYQrd-iNKf3r3AwH3e3e-3ujLqQSScFLoT_qnIoU=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b2285ba000000002601326d": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2285ba000000002601326d.webp",
+    "w": 1000,
+    "h": 750
+   }
+  ],
+  "author": "深圳舞肌科技",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2285ba000000002601326d?xsec_token=AB8wnUYQrd-iNKf3r3AwH3ew1JkfiCvhf943YDEc2BqOE=&xsec_source=pc_search",
+  "note": "视频"
+ },
+ "xhs:6b22448a000000001003d3d1": {
+  "images": [
+   {
+    "src": "/media/xhs-6b22448a000000001003d3d1.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b22448a000000001003d3d1?xsec_token=AB8wnUYQrd-iNKf3r3AwH3e94LGve31Q1NcxWx1upjOjk=&xsec_source=pc_search",
+  "note": "视频"
  }
 }
