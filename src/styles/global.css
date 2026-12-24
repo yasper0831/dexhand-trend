@@ -240,7 +240,10 @@ h1.page + h3, h1.page ~ h3 {
 }
 
 .cards { display: grid; grid-template-columns: 1fr; gap: 1.25rem 1.5rem; margin: 1.5rem 0 2.5rem; }
+/* The whole card is one tap target: the title link stretches over it via ::after,
+   and the tag chips sit above that overlay so they stay separate links. */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -248,11 +251,20 @@ h1.page + h3, h1.page ~ h3 {
   border: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
+  transition: border-color 180ms ease;
 }
-.card:hover { border-left-color: var(--gold); }
+.card:hover, .card:focus-within { border-color: #3d3831; border-left-color: var(--gold); }
+.card:has(a.card-link:focus-visible) { outline: 1px solid var(--gold); outline-offset: 3px; }
 .card h3 { margin: 0.1rem 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; text-wrap: balance; }
 .card h3 a { color: var(--fg); }
 .card h3 a:hover { color: var(--gold); }
+.card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.card .tags { position: relative; z-index: 1; }
 .card p {
   margin: 0;
   color: var(--muted);

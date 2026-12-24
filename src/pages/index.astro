@@ -3,16 +3,19 @@ import Base from '../layouts/Base.astro';
 import Glance from '../components/Glance.astro';
 import { render } from 'astro:content';
 import { all, u, fmt, slug, orderedTags, markedIn } from '../lib';
+import { SITE_NAME } from '../site-name.mjs';
 const { d, w } = await all();
 const latest = d[0];
 const { Content } = latest ? await render(latest) : { Content: null };
 const glance = latest ? markedIn(latest, 'daily') : [];
-const weekLabel = w[0] ? w[0].data.title.replace('灵巧手趋势周报 · ', '') : '';
+// Existing weekly titles keep their own wording; only the site-name prefix is dropped for display.
+const WEEKLY_PREFIXES = ['灵巧手趋势周报 · ', `${SITE_NAME}周报 · `];
+const weekLabel = (title: string) => WEEKLY_PREFIXES.reduce((s, p) => s.replace(p, ''), title);
 ---
 <Base>
 <section class="hero">
   <p class="kicker">每日精选</p>
-  <h1>灵巧手趋势</h1>
+  <h1>{SITE_NAME}</h1>
   <p class="dek">每天追踪 X、小红书、GitHub、arXiv 与微信公众号上的灵巧手动态。只做精选摘要，附原文链接。</p>
   <ul class="stats">
     <li><b>{d.length}</b><span>日报</span></li>
@@ -24,7 +27,7 @@ const weekLabel = w[0] ? w[0].data.title.replace('灵巧手趋势周报 · ', ''
 {w[0] && (
   <a class="weekbanner" href={u(`/weekly/${w[0].id}/`)}>
     <span class="meta">周报</span>
-    <span class="week-title">{weekLabel}</span>
+    <span class="week-title">{w[0] && weekLabel(w[0].data.title)}</span>
     {w[0].data.summary && <span class="week-sum">{w[0].data.summary}</span>}
   </a>
 )}
@@ -42,7 +45,7 @@ const weekLabel = w[0] ? w[0].data.title.replace('灵巧手趋势周报 · ', ''
     <h3>最近几期</h3>
     <ul class="list">{d.slice(0, 10).map((e) => <li><a href={u(`/daily/${e.id}/`)}>{fmt(e.data.date)}</a></li>)}</ul>
     <h3>周报</h3>
-    <ul class="list">{w.slice(0, 6).map((e) => <li><a href={u(`/weekly/${e.id}/`)}>{e.data.title.replace('灵巧手趋势周报 · ', '')}</a></li>)}</ul>
+    <ul class="list">{w.slice(0, 6).map((e) => <li><a href={u(`/weekly/${e.id}/`)}>{weekLabel(e.data.title)}</a></li>)}</ul>
     <a class="archive-all" href={u('/tags/')}>全部标签</a>
   </aside>
 </div>

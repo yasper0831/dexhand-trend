@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { u } from '../lib';
-const { title = '灵巧手趋势' } = Astro.props;
+import { SITE_NAME } from '../site-name.mjs';
+const { title = SITE_NAME } = Astro.props;
 const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap';
 ---
 <!doctype html>
@@ -9,9 +10,9 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&f
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title === '灵巧手趋势' ? title : `${title} · 灵巧手趋势`}</title>
+<title>{title === SITE_NAME ? title : `${title} · ${SITE_NAME}`}</title>
 <meta name="description" content="灵巧手领域每日趋势：X、小红书、GitHub、arXiv、微信公众号精选摘要。" />
-<link rel="alternate" type="application/rss+xml" title="灵巧手趋势" href={u('/rss.xml')} />
+<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={u('/rss.xml')} />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0c0b0a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +24,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&f
   <div class="wrap nav">
     <a class="brand" href={u('/')}>
       <span class="brand-tick" aria-hidden="true"></span>
-      <span class="brand-name">灵巧手趋势</span>
+      <span class="brand-name">{SITE_NAME}</span>
     </a>
     <nav aria-label="站点">
       <a href={u('/daily/')}>日报</a>
@@ -37,7 +38,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&f
 <main class="wrap"><slot /></main>
 <footer class="colophon">
   <div class="wrap">
-    <p class="colophon-name">灵巧手趋势</p>
+    <p class="colophon-name">{SITE_NAME}</p>
     <p>内容由 AI 辅助整理，评论仅为摘要，版权归原作者，详见原链接。</p>
     <p class="colophon-links"><a href={u('/rss.xml')}>订阅</a><a href={u('/about/')}>关于与纠错</a></p>
   </div>
