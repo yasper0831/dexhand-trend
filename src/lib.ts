@@ -48,20 +48,17 @@ type Entry = Report & Body;
 export async function reports(lang: Lang) {
   const { d, w } = await all();
   if (lang === 'zh') return { d: d as Entry[], w: w as Entry[] };
+  // English pages render the `en-*` entries, which carry the translated body rendered
+  // with English labels (src/markdown.mjs). They exist for every Chinese report, and
+  // the merge below keeps the Chinese metadata as the source of truth.
   const [ed, ew] = await Promise.all([getCollection('en-daily'), getCollection('en-weekly')]);
   const merge = (zh: Report[], en: Entry[]) => {
-    // Astro keys collection entries by path, so an English id may arrive as
-    // `2026-12-24` or `2026-12-24.md` depending on how the loader stored it.
     const byId = new Map(en.map((e) => [String(e.id).replace(/\.md$/, ''), e]));
     return zh.map((e) => {
       const t = byId.get(String(e.id));
       if (!t) return e as Entry;
-      // The English entry's own render is the translated body, so keep it (with its
-      // collection, which is what the renderer used); the glance list and tag hits
-      // read the translation through reportBody/markedInLang below.
       return {
         ...t,
-        body: t.body,
         data: { ...e.data, title: t.data.title || e.data.title, summary: t.data.summary || e.data.summary },
       } as Entry;
     });

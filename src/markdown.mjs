@@ -6,13 +6,14 @@
 // while an English translation renders, `globalThis.__dextrendLocale` is 'en' and the
 // plugins use the English labels and English tag links (see src/locale.mjs).
 //
-// The Chinese `daily` and `weekly` collections stay as they were. The `en-daily` and
-// `en-weekly` collections hold the translations; an English page renders the
-// translation of the same id, and the merge in src/lib.ts points its entry at that
-// collection. The renderer keys off the file path, so it stays right either way.
+// A report renders in English when it has a translation: the renderer keys off the
+// file path, and an entry from src/content/en/<kind>/<id>.md renders that translation's
+// markdown with the English labels. Chinese entries (src/content/daily, weekly) and
+// reports without a translation render through Astro's own pipeline unchanged.
 // Renders take turns because the locale is a build-global and Astro renders many
 // bodies in parallel.
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkSectionHeadings from './remark-sections.mjs';
@@ -25,7 +26,8 @@ const entryTypePath = fileURLToPath(new URL('./dist/vite-plugin-markdown/content
 
 const LOCK = Symbol.for('dextrend.render-lock');
 const LOCALE = '__dextrendLocale';
-const ENGLISH = /\/src\/content\/en\//;
+const ENGLISH = /\/src\/content\/(daily|weekly)\//;
+const kindOf = (filePath) => (String(filePath).includes('/weekly/') ? 'weekly' : 'daily');
 
 async function exclusive(fn) {
   const prev = globalThis[LOCK] ?? Promise.resolve();
@@ -62,9 +64,13 @@ export default function localeMarkdown() {
             });
             return (entry) => exclusive(async () => {
               if (!ENGLISH.test(String(entry.filePath))) return render(entry);
+              const kind = kindOf(entry.filePath);
+              // The Chinese pass already replaced the markers with Chinese chips, so the
+              // English processor works from the markdown instead of the rendered HTML.
+              const markdown = readFileSync(fileURLToPath(new URL(`./content/en/${kind}/${entry.id}.md`, import.meta.url)), 'utf8');
               globalThis[LOCALE] = 'en';
               try {
-                const result = await english.render(entry.body ?? '', { frontmatter: entry.data });
+                const result = await english.render(markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, ''), { frontmatter: entry.data });
                 return {
                   html: result.code,
                   metadata: {

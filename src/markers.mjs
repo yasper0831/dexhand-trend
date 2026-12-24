@@ -1,10 +1,12 @@
 // Item headlines may end with 〔重要度 4｜VLA、触觉〕.
 // Importance is an ASCII digit 1–5. Tags are split on 、 , ， (not /).
 // Unknown tags are kept so a typo is still visible; ITEM_TAGS is the intended vocabulary.
+// English translations of the same reports use 〔Importance 4｜Tactile〕; the Chinese tag
+// words are kept there so the tag pages and counts stay shared between languages.
 
 export const ITEM_TAGS = ['RL', '模仿学习', 'VLA', '重定向/遥操作', '掌内操作', '抓取', '触觉', '仿真/sim2real', '硬件', '数据', '产业'];
 
-const MARKER_SRC = '〔\\s*重要度\\s*([1-5])\\s*[｜|]\\s*([^〕]*?)\\s*〕';
+const MARKER_SRC = '〔\\s*(?:重要度|Importance)\\s*([1-5])\\s*[｜|]\\s*([^〕]*?)\\s*〕';
 
 export function slug(t) {
   return encodeURIComponent(String(t).replaceAll('/', '\uFF0F'));
