@@ -35,8 +35,9 @@ export function openGraph({ lang, title, summary, pageUrl, imageUrl }) {
     type: 'website',
     url: String(pageUrl),
     siteName: SITE_NAME,
-    locale: lang === 'en' ? 'en' : 'zh_CN',
-    localeAlternate: lang === 'en' ? 'zh_CN' : 'en',
+    // Open Graph wants language_TERRITORY, so English is en_US and Chinese zh_CN.
+    locale: lang === 'en' ? 'en_US' : 'zh_CN',
+    localeAlternate: lang === 'en' ? 'zh_CN' : 'en_US',
     image: String(imageUrl),
     imageWidth: OG_IMAGE.width,
     imageHeight: OG_IMAGE.height,

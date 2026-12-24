@@ -48,10 +48,15 @@ describe('open graph copy', () => {
   it('keeps Chinese pages Chinese and English pages English', () => {
     const zh = page('zh');
     const en = page('en');
+    // Open Graph locales are language_TERRITORY, never a bare language code.
     assert.equal(zh.locale, 'zh_CN');
-    assert.equal(zh.localeAlternate, 'en');
-    assert.equal(en.locale, 'en');
+    assert.equal(zh.localeAlternate, 'en_US');
+    assert.equal(en.locale, 'en_US');
     assert.equal(en.localeAlternate, 'zh_CN');
+    for (const og of [zh, en]) {
+      assert.match(og.locale, /^[a-z]{2}_[A-Z]{2}$/);
+      assert.match(og.localeAlternate, /^[a-z]{2}_[A-Z]{2}$/);
+    }
     assert.match(zh.description, /灵巧手/);
     assert.equal(/灵巧手/.test(en.description), false);
     assert.match(en.description, /dexterous hands/);
