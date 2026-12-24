@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>dex-trend social preview · 1280×640</title>
+<!--
+  Source of public/og-image.png (scripts/render-social-preview.mjs).
+  Colours, type and rules follow src/styles/global.css: warm near-black background,
+  serif display, gold hairline, muted secondary text, 0 radius.
+-->
+<style>
+  :root {
+    --bg: #0c0b0a;
+    --surface: #161412;
+    --line: #2a2723;
+    --fg: #eeeae4;
+    --muted: #9a948a;
+    --gold: #c6b28a;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "IBM Jost", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame { position: absolute; inset: 40px; border: 1px solid var(--line); }
+  .card { position: absolute; inset: 40px; padding: 92px 100px 56px; display: flex; flex-direction: column; }
+  .kicker {
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 26px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .title {
+    margin-top: 30px;
+    color: var(--fg);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 176px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .rule { width: 88px; height: 3px; margin-top: 46px; background: var(--gold); }
+  .dek {
+    margin-top: 40px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: auto;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  .langs { font-family: var(--sans); letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="card">
+    <p class="kicker">Daily brief</p>
+    <p class="title">dex-trend</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="dek">A daily brief on dexterous hands</p>
+    <div class="foot">
+      <span>yongchao-huangi.github.io/dexhand-trend</span>
+      <span class="langs">中文 / EN</span>
+    </div>
+  </div>
+</body>
+</html>

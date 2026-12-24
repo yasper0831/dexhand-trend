@@ -16,7 +16,7 @@ describe('site name', () => {
   it('uses the constant for every place the site names itself', () => {
     const layout = read('src/layouts/Base.astro');
     assert.match(layout, /import \{ SITE_NAME \}/);
-    assert.match(layout, /const \{ lang = 'zh', path, title = SITE_NAME, description \} = Astro\.props;/);
+    assert.match(layout, /const \{ lang = 'zh', path, title = SITE_NAME, description, summary \} = Astro\.props;/);
     assert.match(layout, /<span class="brand-name">\{SITE_NAME\}<\/span>/);
     assert.match(layout, /<p class="colophon-name">\{SITE_NAME\}<\/p>/);
     assert.match(layout, /title === SITE_NAME/);
