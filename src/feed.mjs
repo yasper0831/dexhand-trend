@@ -1,3 +1,4 @@
+import { SITE_NAME } from './site-name.mjs';
 import { feedSelfUrl, siteWithBase } from './site-url.mjs';
 
 /** Path-absolute daily permalink. `base` is Astro `BASE_URL` (`/` or `/dexhand-trend/`). */
@@ -20,7 +21,7 @@ export function buildFeedOptions({ site, base, items }) {
   const rooted = siteWithBase(site, base);
   const self = feedSelfUrl(rooted).href;
   return {
-    title: '灵巧手趋势',
+    title: SITE_NAME,
     description: '灵巧手领域每日趋势：精选摘要，附原文链接。',
     site: rooted.href,
     trailingSlash: true,
