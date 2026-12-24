@@ -4,6 +4,7 @@ import { u, fmt, pageFor, routeTable, allTags, all } from '../lib';
 import { t as tr, LANGS } from '../i18n';
 import { initLangPref } from '../lang-pref.mjs';
 import { SITE_NAME } from '../site-name.mjs';
+import { OG_IMAGE, openGraph } from '../og.mjs';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -11,8 +12,10 @@ interface Props {
   path: string;
   title?: string;
   description?: string;
+  /** The report's summary, for og:description on report pages. */
+  summary?: string;
 }
-const { lang = 'zh', path, title = SITE_NAME, description } = Astro.props;
+const { lang = 'zh', path, title = SITE_NAME, description, summary } = Astro.props;
 const { d, w } = await all();
 const page = pageFor(lang, path, routeTable(d, w, await allTags()));
 const t = tr(lang);
@@ -28,6 +31,14 @@ const navItems = [
   { href: u(`${root}rss.xml`), label: t.nav.rss },
 ];
 const other = page.alternates.find((a) => a.lang !== lang)!;
+const canonical = new URL(page.alternates.find((a) => a.lang === lang)!.href, Astro.site);
+const og = openGraph({
+  lang,
+  title,
+  summary: description || summary,
+  pageUrl: canonical,
+  imageUrl: new URL(`${u('/').replace(/^\//, '')}${OG_IMAGE.file}`, Astro.site),
+});
 ---
 <!doctype html>
 <html lang={page.htmlLang}>
@@ -36,8 +47,25 @@ const other = page.alternates.find((a) => a.lang !== lang)!;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{titleText}</title>
 <meta name="description" content={description || t.feed.description} />
-<link rel="canonical" href={new URL(page.alternates.find((a) => a.lang === lang)!.href, Astro.site)} />
+<link rel="canonical" href={canonical} />
 {page.alternates.map((a) => <link rel="alternate" hreflang={a.htmlLang} href={new URL(a.href, Astro.site)} data-alt={a.lang} />)}
+<meta property="og:type" content={og.type} />
+<meta property="og:site_name" content={og.siteName} />
+<meta property="og:locale" content={og.locale} />
+<meta property="og:locale:alternate" content={og.localeAlternate} />
+<meta property="og:title" content={og.title} />
+<meta property="og:description" content={og.description} />
+<meta property="og:url" content={og.url} />
+<meta property="og:image" content={og.image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={og.imageWidth} />
+<meta property="og:image:height" content={og.imageHeight} />
+<meta property="og:image:alt" content={og.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={og.twitterTitle} />
+<meta name="twitter:description" content={og.twitterDescription} />
+<meta name="twitter:image" content={og.image} />
+<meta name="twitter:image:alt" content={og.twitterImageAlt} />
 <link rel="alternate" hreflang="x-default" href={new URL(page.alternates[0].href, Astro.site)} />
 <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} · ${t.feed.title}`} href={u(`${root}rss.xml`)} />
 <meta name="color-scheme" content="dark" />

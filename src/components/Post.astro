@@ -17,7 +17,7 @@ const when = e.data.start ? t.range(e.data.start, e.data.date) : t.date(e.data.d
 // English weekly titles carry the series name in Chinese; drop it from the previous/next links.
 const short = (p: any) => (!p ? '' : lang === 'en' ? titleFor('en', p, kind) : WEEKLY_TITLE_PREFIXES.reduce((s, x) => s.replace(x, ''), p.data.title));
 ---
-<Base lang={lang} path={path} title={e.data.title}>
+<Base lang={lang} path={path} title={e.data.title} summary={e.data.summary}>
 <article class="post">
   <p class="meta">{kind === 'daily' ? t.daily.kind : t.weekly.kind} · <time datetime={fmt(e.data.date)}>{when}</time></p>
   <h1>{e.data.title}</h1>
