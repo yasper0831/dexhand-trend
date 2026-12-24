@@ -6807,5 +6807,231 @@
   "author": "HeymanDex小编手记",
   "platform": "小红书",
   "href": "https://www.xiaohongshu.com/explore/6b2a3c46000000000d030345?xsec_token=ABK0g8U2QrpocmACNPgPixKe2rYl2QW73qs02XdUwV63Y=&xsec_source=pc_search"
+ },
+ "arxiv:2612.36161": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.36161.webp",
+    "w": 1000,
+    "h": 213
+   }
+  ],
+  "author": "Wu, Di 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.36161",
+  "title": "DexDual: Coordination-Aware and Contact-Guided Action Generation for High-DoF Bimanual Dexterous Manipulation",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文插图"
+ },
+ "arxiv:2612.37691": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.37691.webp",
+    "w": 1000,
+    "h": 319
+   }
+  ],
+  "author": "Kim, Hojune 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.37691",
+  "title": "Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文插图"
+ },
+ "arxiv:2612.35975": {
+  "images": [
+   {
+    "src": "/media/arxiv-2612.35975.webp",
+    "w": 1000,
+    "h": 342
+   }
+  ],
+  "author": "Blauch, Nicholas M. 等",
+  "platform": "arXiv",
+  "href": "https://arxiv.org/abs/2612.35975",
+  "title": "FOVI-Dex: Foveation enables efficient perceptive learning of dexterous manipulation in simulation",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "caption": "论文插图"
+ },
+ "x:2134464971623063746": {
+  "images": [
+   {
+    "src": "/media/x-2134464971623063746-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@hublabs",
+  "platform": "X",
+  "href": "https://x.com/hublabs/status/2134464971623063746"
+ },
+ "x:2135543662562234581": {
+  "images": [
+   {
+    "src": "/media/x-2135543662562234581-0.webp",
+    "w": 800,
+    "h": 1200,
+    "video": false
+   }
+  ],
+  "author": "@AYL0777",
+  "platform": "X",
+  "href": "https://x.com/AYL0777/status/2135543662562234581"
+ },
+ "x:2135611504900833349": {
+  "images": [
+   {
+    "src": "/media/x-2135611504900833349-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@CyberOriginai",
+  "platform": "X",
+  "href": "https://x.com/CyberOriginai/status/2135611504900833349"
+ },
+ "x:2135729641050812699": {
+  "images": [
+   {
+    "src": "/media/x-2135729641050812699-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": false
+   }
+  ],
+  "author": "@michellelsun",
+  "platform": "X",
+  "href": "https://x.com/michellelsun/status/2135729641050812699"
+ },
+ "x:2135789613675676006": {
+  "images": [
+   {
+    "src": "/media/x-2135789613675676006-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@nmblauch",
+  "platform": "X",
+  "href": "https://x.com/nmblauch/status/2135789613675676006"
+ },
+ "x:2135798346413707682": {
+  "images": [
+   {
+    "src": "/media/x-2135798346413707682-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@YuXiang_IRVL",
+  "platform": "X",
+  "href": "https://x.com/YuXiang_IRVL/status/2135798346413707682"
+ },
+ "x:2135805576118739239": {
+  "images": [
+   {
+    "src": "/media/x-2135805576118739239-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@DanielXieee",
+  "platform": "X",
+  "href": "https://x.com/DanielXieee/status/2135805576118739239"
+ },
+ "x:2135815135558287552": {
+  "images": [
+   {
+    "src": "/media/x-2135815135558287552-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@PalatialSim",
+  "platform": "X",
+  "href": "https://x.com/PalatialSim/status/2135815135558287552"
+ },
+ "x:2135893224967586044": {
+  "images": [
+   {
+    "src": "/media/x-2135893224967586044-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@lxiaol9",
+  "platform": "X",
+  "href": "https://x.com/lxiaol9/status/2135893224967586044"
+ },
+ "x:2135897596875125021": {
+  "images": [
+   {
+    "src": "/media/x-2135897596875125021-0.webp",
+    "w": 1000,
+    "h": 562,
+    "video": true
+   }
+  ],
+  "author": "@lxiaol9",
+  "platform": "X",
+  "href": "https://x.com/lxiaol9/status/2135897596875125021"
+ },
+ "xhs:6b2ab7e3000000001003fe74": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2ab7e3000000001003fe74.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "author": "数采背心哥",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2ab7e3000000001003fe74?xsec_token=ABK0g8U2QrpocmACNPgPixKVx55wb6YYMCmvmmW9SDCu8=",
+  "note": "视频"
+ },
+ "xhs:6b2ba290000000000901e2bf": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2ba290000000000901e2bf.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "author": "盒子桥",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2ba290000000000901e2bf?xsec_token=AB8C3SxsDIIQRJZlxMV_bdML1ANNCPIXR41avVCDH-8AY=",
+  "note": "视频"
+ },
+ "xhs:6b2ba9eb000000000d004cdf": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2ba9eb000000000d004cdf.webp",
+    "w": 1000,
+    "h": 562
+   }
+  ],
+  "author": "猫毛过敏咖啡因不耐受的猫咖旅人一灯青",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2ba9eb000000000d004cdf?xsec_token=AB8C3SxsDIIQRJZlxMV_bdMICux2TCV9X9bHzBPSzqwB8=",
+  "note": "视频"
+ },
+ "xhs:6b2bb5d3000000000f02beea": {
+  "images": [
+   {
+    "src": "/media/xhs-6b2bb5d3000000000f02beea.webp",
+    "w": 815,
+    "h": 791
+   }
+  ],
+  "author": "迎着阳光盛大逃亡",
+  "platform": "小红书",
+  "href": "https://www.xiaohongshu.com/explore/6b2bb5d3000000000f02beea?xsec_token=AB8C3SxsDIIQRJZlxMV_bdMAU-uxgUPKNldJB0CJDipek="
  }
 }
