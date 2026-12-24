@@ -59,6 +59,16 @@ describe('language switch', () => {
     const layout = read('src/layouts/Base.astro');
     assert.match(layout, /type="application\/rss\+xml"[^>]*href=\{u\(`\$\{root\}rss\.xml`\)\}/);
   });
+
+  it('loads the browser-language rule on every page with the page facts it needs', () => {
+    const layout = read('src/layouts/Base.astro');
+    assert.match(layout, /import \{ initLangPref \} from '\.\.\/lang-pref\.mjs';/);
+    assert.match(layout, /initLangPref\(JSON\.parse\(document\.getElementById\('lang-pref'\)!\.textContent!\)\)/);
+    assert.match(layout, /id="lang-pref" set:html=\{JSON\.stringify\(\{ path, base: import\.meta\.env\.BASE_URL, lang, alt: page\.altHref, langs: LANGS, today: /);
+    // The switch is the manual choice; the old per-page sessionStorage hack is gone.
+    assert.match(layout, /data-lang-switch/);
+    assert.equal(layout.includes('sessionStorage'), false);
+  });
 });
 
 describe('English pages', () => {
