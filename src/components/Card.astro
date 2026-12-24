@@ -1,11 +1,17 @@
 ---
 import { u, fmt, slug, orderedTags } from '../lib';
-const { e, kind } = Astro.props;
-const href = u(`/${kind}/${e.id}/`);
+import { t as tr, titleFor } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { e: any; kind: 'daily' | 'weekly'; lang?: Lang }
+const { e, kind, lang = 'zh' } = Astro.props;
+const t = tr(lang);
+const root = lang === 'en' ? '/en/' : '/';
+const href = u(`${root}${kind}/${e.id}/`);
+const title = titleFor(lang, e, kind);
 ---
 <article class="card">
-  <div class="meta">{kind === 'daily' ? '日报' : '周报'} · {e.data.start ? `${fmt(e.data.start)} ～ ` : ''}{fmt(e.data.date)}</div>
-  <h3><a class="card-link" href={href}>{e.data.title}</a></h3>
+  <div class="meta">{kind === 'daily' ? t.daily.kind : t.weekly.kind} · {e.data.start ? `${t.date(e.data.start)} ${lang === 'en' ? '–' : '～'} ` : ''}{t.date(e.data.date)}</div>
+  <h3><a class="card-link" href={href}>{title}</a></h3>
   {e.data.summary && <p>{e.data.summary}</p>}
-  <div class="tags">{orderedTags(e.data.sources, e.data.tags).map((t: string) => <a class="tag" href={u(`/tags/${slug(t)}/`)}>#{t}</a>)}</div>
+  <div class="tags">{orderedTags(e.data.sources, e.data.tags).map((tag: string) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>#{t.tag(tag)}</a>)}</div>
 </article>

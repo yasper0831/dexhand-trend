@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, slug, SOURCE_ORDER, markedItems, reports, ITEM_TAGS } from '../lib';
+import { t as tr } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'zh' } = Astro.props;
+const t = tr(lang);
+const root = lang === 'en' ? '/en/' : '/';
+const { d, w } = await reports(lang);
+const src = [...SOURCE_ORDER]; const c: Record<string, number> = {};
+for (const e of [...d, ...w]) for (const tag of [...e.data.sources, ...e.data.tags]) c[tag] = (c[tag] || 0) + 1;
+const topics = Object.keys(c).filter((tag) => !src.includes(tag)).sort((a, b) => c[b] - c[a]);
+const ic: Record<string, number> = {};
+for (const it of await markedItems()) for (const tag of it.tags) ic[tag] = (ic[tag] || 0) + 1;
+const itemTags = [...ITEM_TAGS.filter((tag) => ic[tag]), ...Object.keys(ic).filter((tag) => !ITEM_TAGS.includes(tag)).sort((a, b) => (ic[b] - ic[a]) || a.localeCompare(b, 'zh'))];
+---
+<Base lang={lang} path="/tags/" title={t.tags.title}><h1 class="page">{t.tags.title}</h1>
+<h3>{t.tags.sources}</h3><div class="tags big">{src.filter((tag) => c[tag]).map((tag) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>{t.tag(tag)} <small>{c[tag]}</small></a>)}</div>
+<h3>{t.tags.topics}</h3><div class="tags big">{topics.map((tag) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>{t.tag(tag)} <small>{c[tag]}</small></a>)}</div>
+{itemTags.length > 0 && <><h3>{t.tags.items}</h3><p class="muted">{t.tags.itemsNote}</p><div class="tags big">{itemTags.map((tag) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>{t.tag(tag)} <small>{ic[tag]}</small></a>)}</div></>}</Base>

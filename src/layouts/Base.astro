@@ -1,18 +1,45 @@
 ---
 import '../styles/global.css';
-import { u } from '../lib';
+import { u, pageFor, routeTable, allTags, all } from '../lib';
+import { t as tr } from '../i18n';
 import { SITE_NAME } from '../site-name.mjs';
-const { title = SITE_NAME } = Astro.props;
-const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  path: string;
+  title?: string;
+  description?: string;
+}
+const { lang = 'zh', path, title = SITE_NAME, description } = Astro.props;
+const { d, w } = await all();
+const page = pageFor(lang, path, routeTable(d, w, await allTags()));
+const t = tr(lang);
+const root = page.langRoot; // '/' or '/en/'
+const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Jost:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap';
+const titleText = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
+const home = lang === 'en' ? 'Home' : '首页';
+const isHome = path === '/';
+const navItems = [
+  { href: u(`${root}daily/`), label: t.nav.daily },
+  { href: u(`${root}weekly/`), label: t.nav.weekly },
+  { href: u(`${root}tags/`), label: t.nav.tags },
+  { href: u(`${root}about/`), label: t.nav.about },
+  { href: u(`${root}rss.xml`), label: t.nav.rss },
+];
+const other = page.alternates.find((a) => a.lang !== lang)!;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={page.htmlLang}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title === SITE_NAME ? title : `${title} · ${SITE_NAME}`}</title>
-<meta name="description" content="灵巧手领域每日趋势：X、小红书、GitHub、arXiv、微信公众号精选摘要。" />
-<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={u('/rss.xml')} />
+<title>{titleText}</title>
+<meta name="description" content={description || t.feed.description} />
+<link rel="canonical" href={new URL(page.alternates.find((a) => a.lang === lang)!.href, Astro.site)} />
+{page.alternates.map((a) => <link rel="alternate" hreflang={a.htmlLang} href={new URL(a.href, Astro.site)} />)}
+<link rel="alternate" hreflang="x-default" href={new URL(page.alternates[0].href, Astro.site)} />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} · ${t.feed.title}`} href={u(`${root}rss.xml`)} />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0c0b0a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,31 +49,35 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&f
 <body>
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href={u('/')}>
+    <a class="brand" href={u(root)}>
       <span class="brand-tick" aria-hidden="true"></span>
       <span class="brand-name">{SITE_NAME}</span>
     </a>
-    <nav aria-label="站点">
-      <a href={u('/daily/')}>日报</a>
-      <a href={u('/weekly/')}>周报</a>
-      <a href={u('/tags/')}>标签</a>
-      <a href={u('/about/')}>关于</a>
-      <a href={u('/rss.xml')}>订阅</a>
-    </nav>
+    <div class="nav-links">
+      <nav aria-label={t.navLabel}>
+        {navItems.map((it) => <a href={it.href}>{it.label}</a>)}
+      </nav>
+      <a class="lang-switch" href={page.altHref} hreflang={other.htmlLang} lang={other.htmlLang} data-lang-switch aria-label={t.switchTitle} title={t.switchTitle}>
+        <span class={lang === 'zh' ? 'on' : ''} lang="zh-CN">中文</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class={lang === 'en' ? 'on' : ''} lang="en">EN</span>
+      </a>
+    </div>
   </div>
 </header>
 <main class="wrap"><slot /></main>
 <footer class="colophon">
   <div class="wrap">
     <p class="colophon-name">{SITE_NAME}</p>
-    <p>内容由 AI 辅助整理，评论仅为摘要，版权归原作者，详见原链接。</p>
-    <p class="colophon-links"><a href={u('/rss.xml')}>订阅</a><a href={u('/about/')}>关于与纠错</a></p>
+    <p>{t.footer.note}</p>
+    <p class="colophon-links"><a href={u(`${root}rss.xml`)}>{t.footer.rss}</a><a href={u(`${root}about/`)}>{t.footer.about}</a></p>
   </div>
 </footer>
-<a id="totop" href="#" aria-label="回到顶部">↑</a>
-<div id="lb" role="dialog" aria-label="图片预览"><img alt="" /><p></p></div>
-<script is:inline>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]');if(a){e.preventDefault();im.src=a.href;const fc=a.parentElement.querySelector('figcaption');cap.textContent=fc?fc.textContent+' · 点击空白处关闭':'';lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})()</script>
+<a id="totop" href="#" aria-label={t.totop}>↑</a>
+<div id="lb" role="dialog" aria-label={t.lightbox}><img alt="" /><p></p></div>
+<script is:inline define:vars={{ home, hint: t.lightboxHint }}>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]');if(a){e.preventDefault();im.src=a.href;const fc=a.parentElement.querySelector('figcaption');cap.textContent=fc?fc.textContent+' · '+hint:'';lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})()</script>
 <script is:inline>(()=>{const t=document.getElementById('totop');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;addEventListener('scroll',()=>t.classList.toggle('on',scrollY>1200),{passive:true});t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})})})()</script>
+<script is:inline define:vars={{ home, isHome }}>(()=>{try{const sw=document.querySelector('[data-lang-switch]');if(!sw)return;const key='dextrend:last:'+(home==='Home'?'en':'zh');const here=location.pathname.split('#')[0];const m=here.match(/^(.*?\/)(?:en\/)?(?:daily|weekly)\/[^/]+\/?$/);if(isHome){const saved=sessionStorage.getItem(key);if(saved){const url=new URL(sw.href);url.pathname=url.pathname.replace(/\/$/,'')+'/'+saved.replace(/^\/+/, '');sw.href=url.href}}else if(m){sessionStorage.setItem(key,m[2].replace(/\/+$/,''))}}catch(e){}})()</script>
 <script is:inline data-goatcounter="https://dexhand-trend.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

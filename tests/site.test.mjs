@@ -16,10 +16,10 @@ describe('site name', () => {
   it('uses the constant for every place the site names itself', () => {
     const layout = read('src/layouts/Base.astro');
     assert.match(layout, /import \{ SITE_NAME \}/);
-    assert.match(layout, /const \{ title = SITE_NAME \}/);
+    assert.match(layout, /const \{ lang = 'zh', path, title = SITE_NAME, description \} = Astro\.props;/);
     assert.match(layout, /<span class="brand-name">\{SITE_NAME\}<\/span>/);
     assert.match(layout, /<p class="colophon-name">\{SITE_NAME\}<\/p>/);
-    assert.match(layout, /title=\{SITE_NAME\}/);
+    assert.match(layout, /title === SITE_NAME/);
     assert.equal(layout.includes('灵巧手趋势'), false);
 
     const home = read('src/pages/index.astro');
@@ -58,7 +58,7 @@ describe('list cards', () => {
   it('makes the whole card one link while tag chips stay separate', () => {
     const card = read('src/components/Card.astro');
     assert.match(card, /<a class="card-link" href=\{href\}>/);
-    assert.match(card, /class="tag" href=\{u\(`\/tags\//);
+    assert.match(card, /class="tag" href=\{u\(`\$\{root\}tags\//);
   });
 
   it('stretches the card link over the card and lifts chips above it', () => {

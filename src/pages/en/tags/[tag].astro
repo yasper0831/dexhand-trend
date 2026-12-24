@@ -1,0 +1,8 @@
+---
+import Tag from '../../_tag.astro';
+import { allTags } from '../../../lib';
+export async function getStaticPaths() {
+  return (await allTags()).map((tag) => ({ params: { tag: tag.replaceAll('/', '\uFF0F') }, props: { tag } }));
+}
+---
+<Tag lang="en" {...Astro.props} />
