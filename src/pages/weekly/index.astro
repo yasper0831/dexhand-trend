@@ -1,5 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import { all } from '../../lib';
-const { w } = await all();
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { reports } from '../../lib';
+import { t as tr } from '../../i18n';
+const lang = 'zh' as const;
+const t = tr(lang);
+const { w } = await reports(lang);
 ---
-<Base title="周报"><h1 class="page">周报</h1><div class="cards">{w.map((e) => <Card e={e} kind="weekly" />)}</div></Base>
+<Base lang={lang} path="/weekly/" title={t.weekly.title}><h1 class="page">{t.weekly.title}</h1><div class="cards">{w.map((e) => <Card e={e} kind="weekly" lang={lang} />)}</div></Base>

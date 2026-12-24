@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { t as tr } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'zh' } = Astro.props;
+const t = tr(lang);
+const zh = lang === 'zh';
+---
+<Base lang={lang} path="/about/" title={t.about.title}><article class="prose post">
+{zh ? <><h1>{t.about.heading}</h1>
+<p><b>dex-trend</b>每天追踪灵巧手（dexterous hand）领域的动态，来源包括 X、小红书、GitHub、arXiv 和微信公众号，尤其关注触觉感知。</p>
+<h2>内容如何产生</h2><ul><li>内容由 AI 辅助检索与整理，每天约 08:00（北京时间）更新日报，每周汇总周报。</li><li>AI 整理可能出错（数字、链接、归属），请以原文为准。</li></ul>
+<h2>版权与引用</h2><ul><li>X、小红书等平台的帖子与评论只做<b>观点摘要</b>，不整段转载，并附原帖链接；版权归原作者所有。</li><li>文中配图来自原帖或论文（arXiv 论文首图、X 帖子附图），图片版权归原作者，仅作引用，并在图下注明来源与链接；如需删除请联系。</li><li>仅保留公开账号名，不收录其他个人信息。</li><li>如您是原作者，希望删除或修改相关摘要，请通过下方方式联系。</li></ul>
+<h2>纠错与反馈</h2><p>发现错误？请在 GitHub 提交 Issue：<a href="https://github.com/yongchao-huangi/dexhand-trend/issues">github.com/yongchao-huangi/dexhand-trend/issues</a>。</p></> : <><h1>{t.about.heading}</h1>
+<p><b>dex-trend</b> tracks the dexterous-hand field every day across X, Xiaohongshu, GitHub, arXiv and WeChat, with a particular interest in tactile sensing.</p>
+<h2>How the content is made</h2><ul><li>AI helps collect and organise the material. A daily brief goes out around 08:00 Beijing time, and a weekly review rounds up the week.</li><li>AI summaries can be wrong (numbers, links, attribution). The original post or paper always wins.</li></ul>
+<h2>Copyright and quoting</h2><ul><li>Posts and comments from X, Xiaohongshu and similar platforms are summarised as <b>points of view</b>, never reproduced in full, and always linked to the original. Copyright stays with the original authors.</li><li>Images come from the original post or paper (arXiv lead figures, images attached to X posts). Copyright stays with the original authors; they are used for reference only, with the source and a link captioned underneath. Contact us if an image should be removed.</li><li>Only public account names are kept; no other personal information is collected.</li><li>If you are an original author and want a summary removed or changed, please get in touch through the channel below.</li></ul>
+<h2>Corrections and feedback</h2><p>Found a mistake? Please open an issue on GitHub: <a href="https://github.com/yongchao-huangi/dexhand-trend/issues">github.com/yongchao-huangi/dexhand-trend/issues</a>.</p></>}
+</article></Base>

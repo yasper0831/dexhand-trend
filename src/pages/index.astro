@@ -2,51 +2,60 @@
 import Base from '../layouts/Base.astro';
 import Glance from '../components/Glance.astro';
 import { render } from 'astro:content';
-import { all, u, fmt, slug, orderedTags, markedIn } from '../lib';
+import { u, fmt, slug, orderedTags, reports, markedInLang, allTags, routeTable, pageFor } from '../lib';
 import { SITE_NAME } from '../site-name.mjs';
-const { d, w } = await all();
+import { t as tr, titleFor } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'zh' } = Astro.props;
+const t = tr(lang);
+const root = lang === 'en' ? '/en/' : '/';
+const page = pageFor(lang, '/', routeTable((await reports('zh')).d, (await reports('zh')).w, await allTags()));
+const { d, w } = await reports(lang);
 const latest = d[0];
 const { Content } = latest ? await render(latest) : { Content: null };
-const glance = latest ? markedIn(latest, 'daily') : [];
-// Existing weekly titles keep their own wording; only the site-name prefix is dropped for display.
+const glance = latest ? markedInLang(latest, 'daily', lang).map((it: any) => ({ ...it, section: it.section ? t.section(it.section) : '' })) : [];
+// Chinese weekly titles keep their own wording; only the series prefix is dropped for display.
+// English pages use the English weekly title (titleFor strips the Chinese prefix too).
 const WEEKLY_PREFIXES = ['灵巧手趋势周报 · ', `${SITE_NAME}周报 · `];
 const weekLabel = (title: string) => WEEKLY_PREFIXES.reduce((s, p) => s.replace(p, ''), title);
+const weeklyTitle = (e: any) => (lang === 'en' ? titleFor(lang, e, 'weekly') : weekLabel(e.data.title));
 ---
-<Base>
+<Base lang={lang} path="/">
 <section class="hero">
-  <p class="kicker">每日精选</p>
+  <p class="kicker">{t.hero.kicker}</p>
   <h1>{SITE_NAME}</h1>
-  <p class="dek">每天追踪 X、小红书、GitHub、arXiv 与微信公众号上的灵巧手动态。只做精选摘要，附原文链接。</p>
+  <p class="dek">{t.hero.dek}</p>
   <ul class="stats">
-    <li><b>{d.length}</b><span>日报</span></li>
-    <li><b>{w.length}</b><span>周报</span></li>
-    <li><b>5</b><span>来源</span></li>
-    <li><b>{latest ? fmt(latest.data.date).slice(5) : '--'}</b><span>最近</span></li>
+    <li><b>{d.length}</b><span>{t.hero.stats.daily}</span></li>
+    <li><b>{w.length}</b><span>{t.hero.stats.weekly}</span></li>
+    <li><b>5</b><span>{t.hero.stats.sources}</span></li>
+    <li><b>{latest ? t.date(latest.data.date).slice(5) : '--'}</b><span>{t.hero.stats.latest}</span></li>
   </ul>
 </section>
 {w[0] && (
-  <a class="weekbanner" href={u(`/weekly/${w[0].id}/`)}>
-    <span class="meta">周报</span>
-    <span class="week-title">{w[0] && weekLabel(w[0].data.title)}</span>
+  <a class="weekbanner" href={u(`${root}weekly/${w[0].id}/`)}>
+    <span class="meta">{t.hero.weekBanner}</span>
+    <span class="week-title">{weeklyTitle(w[0])}</span>
     {w[0].data.summary && <span class="week-sum">{w[0].data.summary}</span>}
   </a>
 )}
 <div class="grid">
   <section class="main">
     {latest && <>
-      <p class="meta issue-kicker">每日简报 · <time datetime={fmt(latest.data.date)}>{fmt(latest.data.date)}</time></p>
-      <h2 class="issue-title"><a href={u(`/daily/${latest.id}/`)}>{latest.data.title}</a></h2>
-      <div class="tags">{orderedTags(latest.data.sources, latest.data.tags).map((t) => <a class="tag" href={u(`/tags/${slug(t)}/`)}>#{t}</a>)}</div>
-      <Glance items={glance} />
+      <p class="meta issue-kicker">{t.home.issueKicker} · <time datetime={fmt(latest.data.date)}>{t.date(latest.data.date, { weekday: lang === 'en' })}</time></p>
+      <h2 class="issue-title"><a href={u(`${root}daily/${latest.id}/`)}>{latest.data.title}</a></h2>
+      <div class="tags">{orderedTags(latest.data.sources, latest.data.tags).map((tag) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>#{t.tag(tag)}</a>)}</div>
+      <Glance items={glance} lang={lang} />
       <div class="prose"><Content /></div>
     </>}
   </section>
   <aside>
-    <h3>最近几期</h3>
-    <ul class="list">{d.slice(0, 10).map((e) => <li><a href={u(`/daily/${e.id}/`)}>{fmt(e.data.date)}</a></li>)}</ul>
-    <h3>周报</h3>
-    <ul class="list">{w.slice(0, 6).map((e) => <li><a href={u(`/weekly/${e.id}/`)}>{weekLabel(e.data.title)}</a></li>)}</ul>
-    <a class="archive-all" href={u('/tags/')}>全部标签</a>
+    <h3>{t.home.recent}</h3>
+    <ul class="list">{d.slice(0, 10).map((e) => <li><a href={u(`${root}daily/${e.id}/`)}>{t.date(e.data.date)}</a></li>)}</ul>
+    <h3>{t.home.weekly}</h3>
+    <ul class="list">{w.slice(0, 6).map((e) => <li><a href={u(`${root}weekly/${e.id}/`)}>{weeklyTitle(e)}</a></li>)}</ul>
+    <a class="archive-all" href={u(`${root}tags/`)}>{t.home.allTags}</a>
   </aside>
 </div>
 </Base>

@@ -5,8 +5,8 @@
   --fg: #eeeae4;
   --muted: #9a948a;
   --gold: #c6b28a;
-  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
-  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "IBM Jost", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --measure: 42em;
   color-scheme: dark;
@@ -56,6 +56,7 @@ a {
   gap: 0;
   padding: 8px 0 4px;
 }
+.nav-links { width: 100%; justify-content: space-between; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -78,8 +79,30 @@ nav a {
   padding: 0 10px;
   color: var(--muted);
   font-size: 15px;
+  white-space: nowrap;
 }
 nav a:hover { color: var(--gold); }
+
+.nav-links { display: flex; align-items: center; gap: 0.25rem; max-width: 100%; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  margin-left: 0.1rem;
+  padding: 0 0.55rem;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.lang-switch .sep { color: var(--line); }
+.lang-switch span:not(.sep) { padding: 0.1rem 0; }
+.lang-switch .on { color: var(--fg); border-bottom: 1px solid var(--gold); }
+.lang-switch:hover { color: var(--gold); }
+.lang-switch:hover .on { color: var(--gold); }
 
 .hero { margin: 0; padding: 2.5rem 0 1.75rem; }
 .kicker {
@@ -622,6 +645,8 @@ h1.page + h3, h1.page ~ h3 {
   html { scroll-padding-top: 5.25rem; }
   .wrap { padding: 0 32px; }
   .nav { flex-direction: row; justify-content: space-between; align-items: center; min-height: 68px; padding: 0; }
+  .lang-switch { font-size: 14px; margin-left: 0.5rem; padding-left: 0.9rem; }
+  .nav-links { width: auto; justify-content: flex-end; }
   nav { margin: 0 -10px 0 0; }
   .hero { padding: 4.5rem 0 2.4rem; }
   .hero h1 { font-size: clamp(3.1rem, 6vw, 4.15rem); }

@@ -1,6 +1,8 @@
 // Replace 〔重要度 N｜标签〕 in rendered markdown with a badge and tag chips.
 // Anchor ids follow document order (item-1, …) so they match extractMarkedItems.
 import { slug, splitMarkerText } from './markers.mjs';
+import { pageLang } from './locale.mjs';
+import { IMPORTANCE, TAG_EN } from './i18n.ts';
 
 const INLINE = new Set(['strong', 'em', 'a', 'b', 'i', 'del', 'ins']);
 const SKIP = new Set(['code', 'pre', 'script', 'style']);
@@ -15,12 +17,15 @@ function isMeta(node) {
   return node?.type === 'element' && classList(node).includes('item-meta');
 }
 
-function tagHref(tag) {
+function tagHref(tag, lang) {
   const base = (process.env.BASE || '/').replace(/\/$/, '');
-  return `${base}/tags/${slug(tag)}/`;
+  return `${base}${lang === 'en' ? '/en' : ''}/tags/${slug(tag)}/`;
 }
 
-function markerEl(importance, tags, id) {
+const tagText = (tag, lang) => (lang === 'en' ? TAG_EN[tag] ?? tag : tag);
+
+function markerEl(importance, tags, id, lang = pageLang()) {
+  const imp = IMPORTANCE[lang];
   return {
     type: 'element',
     tagName: 'span',
@@ -32,25 +37,25 @@ function markerEl(importance, tags, id) {
         properties: {
           className: ['imp'],
           dataTier: String(importance),
-          title: `重要度 ${importance}`,
-          ariaLabel: `重要度 ${importance}`,
+          title: `${imp} ${importance}`,
+          ariaLabel: `${imp} ${importance}`,
         },
         children: [{ type: 'text', value: String(importance) }],
       },
       ...tags.map((t) => ({
         type: 'element',
         tagName: 'a',
-        properties: { className: ['tag', 'item-tag'], href: tagHref(t) },
-        children: [{ type: 'text', value: `#${t}` }],
+        properties: { className: ['tag', 'item-tag'], href: tagHref(t, lang) },
+        children: [{ type: 'text', value: `#${tagText(t, lang)}` }],
       })),
     ],
   };
 }
 
-function replaceText(value, alloc) {
+function replaceText(value, alloc, lang) {
   const parts = splitMarkerText(value);
   if (!parts) return null;
-  return parts.map((p) => (p.type === 'text' ? { type: 'text', value: p.value } : markerEl(p.importance, p.tags, alloc())));
+  return parts.map((p) => (p.type === 'text' ? { type: 'text', value: p.value } : markerEl(p.importance, p.tags, alloc(), lang)));
 }
 
 /** Pull badges out of bold/links so tag chips are not nested inside another link. */
@@ -78,6 +83,7 @@ function hoist(node) {
 
 export default function rehypeMarkers() {
   return (tree) => {
+    const lang = pageLang();
     let n = 0;
     const alloc = () => `item-${++n}`;
     const walk = (node) => {
@@ -87,7 +93,7 @@ export default function rehypeMarkers() {
       for (let i = 0; i < kids.length; i++) {
         const c = kids[i];
         if (c.type === 'text' && c.value.includes('〔')) {
-          const repl = replaceText(c.value, alloc);
+          const repl = replaceText(c.value, alloc, lang);
           if (repl) { kids.splice(i, 1, ...repl); i += repl.length - 1; continue; }
         }
         if (c.type === 'element' || c.type === 'root') walk(c);

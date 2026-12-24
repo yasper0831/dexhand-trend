@@ -1,13 +1,17 @@
 ---
-const { items = [] } = Astro.props;
+import { t as tr } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { items?: any[]; lang?: Lang }
+const { items = [], lang = 'zh' } = Astro.props;
+const t = tr(lang);
 const glance = items.slice().sort((a, b) => b.importance - a.importance || a.order - b.order);
-const num = (n) => String(n).padStart(2, '0');
+const num = (n: number) => String(n).padStart(2, '0');
 ---
 {glance.length > 0 && (
-<nav class="glance" aria-label="速览">
+<nav class="glance" aria-label={t.glance.label}>
   <div class="glance-head">
-    <h2>速览</h2>
-    <p>按重要度</p>
+    <h2>{t.glance.label}</h2>
+    <p>{t.glance.byImportance}</p>
   </div>
   <ol>
     {glance.map((it, i) => (
@@ -18,7 +22,7 @@ const num = (n) => String(n).padStart(2, '0');
             <span class="glance-title">{it.title}</span>
             {it.section && <span class="glance-sec">{it.section}</span>}
           </span>
-          <span class="imp" data-tier={it.importance} aria-label={`重要度 ${it.importance}`}>{it.importance}</span>
+          <span class="imp" data-tier={it.importance} aria-label={t.importance(it.importance)}>{it.importance}</span>
         </a>
       </li>
     ))}

@@ -2,19 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Glance from './Glance.astro';
 import { render } from 'astro:content';
-import { u, fmt, slug, orderedTags, markedIn } from '../lib';
-const { e, kind, prev, next } = Astro.props;
+import { u, fmt, slug, orderedTags, reports, markedInLang, allTags, routeTable, pageFor } from '../lib';
+import { t as tr, WEEKLY_TITLE_PREFIXES, titleFor } from '../i18n';
+import type { Lang } from '../i18n';
+interface Props { e: any; kind: 'daily' | 'weekly'; prev?: any; next?: any; lang?: Lang }
+const { e, kind, prev, next, lang = 'zh' } = Astro.props;
+const t = tr(lang);
+const root = lang === 'en' ? '/en/' : '/';
+const path = `/${kind}/${e.id}/`;
+const page = pageFor(lang, path, routeTable((await reports('zh')).d, (await reports('zh')).w, await allTags()));
 const { Content } = await render(e);
-const glance = markedIn(e, kind);
-const when = e.data.start ? `${fmt(e.data.start)} ～ ${fmt(e.data.date)}` : fmt(e.data.date);
+const glance = markedInLang(e, kind, lang).map((it: any) => ({ ...it, section: it.section ? t.section(it.section) : '' }));
+const when = e.data.start ? t.range(e.data.start, e.data.date) : t.date(e.data.date);
+// English weekly titles carry the series name in Chinese; drop it from the previous/next links.
+const short = (p: any) => (!p ? '' : lang === 'en' ? titleFor('en', p, kind) : WEEKLY_TITLE_PREFIXES.reduce((s, x) => s.replace(x, ''), p.data.title));
 ---
-<Base title={e.data.title}>
+<Base lang={lang} path={path} title={e.data.title}>
 <article class="post">
-  <p class="meta">{kind === 'daily' ? '每日简报' : '周报'} · <time datetime={fmt(e.data.date)}>{when}</time></p>
+  <p class="meta">{kind === 'daily' ? t.daily.kind : t.weekly.kind} · <time datetime={fmt(e.data.date)}>{when}</time></p>
   <h1>{e.data.title}</h1>
-  <div class="tags">{orderedTags(e.data.sources, e.data.tags).map((t: string) => <a class="tag" href={u(`/tags/${slug(t)}/`)}>#{t}</a>)}</div>
-  <Glance items={glance} />
+  <div class="tags">{orderedTags(e.data.sources, e.data.tags).map((tag: string) => <a class="tag" href={u(`${root}tags/${slug(tag)}/`)}>#{t.tag(tag)}</a>)}</div>
+  <Glance items={glance} lang={lang} />
   <div class="prose"><Content /></div>
-  <nav class="pn" aria-label="前后期">{prev ? <a href={u(`/${kind}/${prev.id}/`)}>← {prev.data.title}</a> : <span />}{next ? <a href={u(`/${kind}/${next.id}/`)}>{next.data.title} →</a> : <span />}</nav>
+  <nav class="pn" aria-label={t.pn}>{prev ? <a href={u(`${root}${kind}/${prev.id}/`)}>← {short(prev)}</a> : <span />}{next ? <a href={u(`${root}${kind}/${next.id}/`)}>{short(next)} →</a> : <span />}</nav>
 </article>
 </Base>
