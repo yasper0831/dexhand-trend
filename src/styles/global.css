@@ -71,8 +71,12 @@ a {
 }
 .brand:hover { color: var(--gold); }
 .brand-tick { width: 2px; height: 0.78em; background: var(--gold); flex: none; }
-nav { display: flex; flex-wrap: wrap; margin: 0 -10px; }
-nav a {
+/* The bare `nav`/`nav a` rules style the header menu only. They used to reach every
+   <nav> on the page, including the glance list and the previous/next links, whose
+   `white-space: nowrap` pushed long titles off the right edge. Scoped to .nav-links
+   so those lists keep normal wrapping. */
+.nav-links nav { display: flex; flex-wrap: wrap; margin: 0 -10px; }
+.nav-links nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -81,7 +85,7 @@ nav a {
   font-size: 15px;
   white-space: nowrap;
 }
-nav a:hover { color: var(--gold); }
+.nav-links nav a:hover { color: var(--gold); }
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; max-width: 100%; }
 .lang-switch {
@@ -647,7 +651,7 @@ h1.page + h3, h1.page ~ h3 {
   .nav { flex-direction: row; justify-content: space-between; align-items: center; min-height: 68px; padding: 0; }
   .lang-switch { font-size: 14px; margin-left: 0.5rem; padding-left: 0.9rem; }
   .nav-links { width: auto; justify-content: flex-end; }
-  nav { margin: 0 -10px 0 0; }
+  .nav-links nav { margin: 0 -10px 0 0; }
   .hero { padding: 4.5rem 0 2.4rem; }
   .hero h1 { font-size: clamp(3.1rem, 6vw, 4.15rem); }
   .grid { grid-template-columns: minmax(0, 1fr) 13.25rem; gap: 3.5rem; }
