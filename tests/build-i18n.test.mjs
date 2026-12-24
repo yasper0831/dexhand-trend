@@ -13,6 +13,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'dex-trend-build-'));
 
 let pages = [];
 let files = [];
+const pageHtml = new Map();
 
 before(() => {
   execFileSync('npx', ['astro', 'build', '--outDir', out], {
@@ -37,6 +38,8 @@ const html = (page) => {
   const dir = page.lang === 'en' ? path.join(out, 'en', page.kind, page.id) : path.join(out, page.kind, page.id);
   return fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 };
+const key = (page) => `${page.lang}/${page.kind}/${page.id}`;
+for (const page of pages) pageHtml.set(key(page), html(page));
 
 const count = (text, re) => (text.match(re) || []).length;
 
@@ -89,6 +92,35 @@ describe('built report pages', () => {
     const zhChips = [...zh.matchAll(/class="tag item-tag" href="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(zhChips.length > 0);
     for (const href of zhChips) assert.match(href, /^\/dexhand-trend\/tags\//);
+  });
+
+  it('gives every page the browser-language facts for its own route and its mirror', () => {
+    for (const page of pages) {
+      const text = pageHtml.get(key(page));
+      const facts = JSON.parse(text.match(/<script type="application\/json" id="lang-pref">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+      assert.ok(facts, `${page.lang}/${page.kind}/${page.id} has the language facts`);
+      assert.equal(facts.base, '/dexhand-trend');
+      assert.equal(facts.lang, page.lang);
+      assert.equal(facts.path, `/${page.kind}/${page.id}/`);
+      const enPath = `/en/${page.kind}/${page.id}/`;
+      assert.equal(facts.alt, `/dexhand-trend${page.lang === 'en' ? facts.path : enPath}`);
+      assert.deepEqual(facts.langs, ['zh', 'en']);
+      assert.match(facts.today, /^\d{4}-\d{2}-\d{2}$/);
+      // hreflang is what the script keeps in step with the page it shows.
+      assert.match(text, new RegExp(`<link rel="alternate" hreflang="zh-CN"[^>]*data-alt="zh"`));
+      assert.match(text, new RegExp(`<link rel="alternate" hreflang="en"[^>]*data-alt="en"`));
+    }
+  });
+
+  it('ships the language rule as a module script and keeps the feeds and hreflang as they were', () => {
+    const latest = { lang: 'en', kind: 'daily', id: files[files.length - 1] };
+    const text = pageHtml.get(key(latest));
+    assert.match(text, /<script type="module">/);
+    assert.match(text, /dextrend:lang/);
+    assert.match(text, /<link rel="alternate" type="application\/rss\+xml"[^>]*href="\/dexhand-trend\/en\/rss\.xml"/);
+    assert.match(text, /<link rel="canonical" href="https:\/\/example\.github\.io\/dexhand-trend\/en\/daily\//);
+    const zh = pageHtml.get(key({ ...latest, lang: 'zh' }));
+    assert.match(zh, /<link rel="alternate" type="application\/rss\+xml"[^>]*href="\/dexhand-trend\/rss\.xml"/);
   });
 
   it('shows the translated body on English pages only', () => {

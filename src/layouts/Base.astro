@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import { u, pageFor, routeTable, allTags, all } from '../lib';
-import { t as tr } from '../i18n';
+import { u, fmt, pageFor, routeTable, allTags, all } from '../lib';
+import { t as tr, LANGS } from '../i18n';
+import { initLangPref } from '../lang-pref.mjs';
 import { SITE_NAME } from '../site-name.mjs';
 import type { Lang } from '../i18n';
 
@@ -18,8 +19,7 @@ const t = tr(lang);
 const root = page.langRoot; // '/' or '/en/'
 const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Jost:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap';
 const titleText = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
-const home = lang === 'en' ? 'Home' : '首页';
-const isHome = path === '/';
+const home = u(root); // the language's home page
 const navItems = [
   { href: u(`${root}daily/`), label: t.nav.daily },
   { href: u(`${root}weekly/`), label: t.nav.weekly },
@@ -37,7 +37,7 @@ const other = page.alternates.find((a) => a.lang !== lang)!;
 <title>{titleText}</title>
 <meta name="description" content={description || t.feed.description} />
 <link rel="canonical" href={new URL(page.alternates.find((a) => a.lang === lang)!.href, Astro.site)} />
-{page.alternates.map((a) => <link rel="alternate" hreflang={a.htmlLang} href={new URL(a.href, Astro.site)} />)}
+{page.alternates.map((a) => <link rel="alternate" hreflang={a.htmlLang} href={new URL(a.href, Astro.site)} data-alt={a.lang} />)}
 <link rel="alternate" hreflang="x-default" href={new URL(page.alternates[0].href, Astro.site)} />
 <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} · ${t.feed.title}`} href={u(`${root}rss.xml`)} />
 <meta name="color-scheme" content="dark" />
@@ -45,6 +45,8 @@ const other = page.alternates.find((a) => a.lang !== lang)!;
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href={fonts} />
+{/* Follows the visitor's browser language unless the switch was used; see src/lang-pref.mjs. */}
+<script type="application/json" id="lang-pref" set:html={JSON.stringify({ path, base: import.meta.env.BASE_URL, lang, alt: page.altHref, langs: LANGS, today: d[0] ? fmt(d[0].data.date) : '' })} />
 </head>
 <body>
 <header class="top">
@@ -77,7 +79,10 @@ const other = page.alternates.find((a) => a.lang !== lang)!;
 <div id="lb" role="dialog" aria-label={t.lightbox}><img alt="" /><p></p></div>
 <script is:inline define:vars={{ home, hint: t.lightboxHint }}>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]');if(a){e.preventDefault();im.src=a.href;const fc=a.parentElement.querySelector('figcaption');cap.textContent=fc?fc.textContent+' · '+hint:'';lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})()</script>
 <script is:inline>(()=>{const t=document.getElementById('totop');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;addEventListener('scroll',()=>t.classList.toggle('on',scrollY>1200),{passive:true});t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})})})()</script>
-<script is:inline define:vars={{ home, isHome }}>(()=>{try{const sw=document.querySelector('[data-lang-switch]');if(!sw)return;const key='dextrend:last:'+(home==='Home'?'en':'zh');const here=location.pathname.split('#')[0];const m=here.match(/^(.*?\/)(?:en\/)?(?:daily|weekly)\/[^/]+\/?$/);if(isHome){const saved=sessionStorage.getItem(key);if(saved){const url=new URL(sw.href);url.pathname=url.pathname.replace(/\/$/,'')+'/'+saved.replace(/^\/+/, '');sw.href=url.href}}else if(m){sessionStorage.setItem(key,m[2].replace(/\/+$/,''))}}catch(e){}})()</script>
 <script is:inline data-goatcounter="https://dexhand-trend.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  import { initLangPref } from '../lang-pref.mjs';
+  initLangPref(JSON.parse(document.getElementById('lang-pref')!.textContent!));
+</script>
 </body>
 </html>
