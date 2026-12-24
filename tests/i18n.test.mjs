@@ -78,7 +78,9 @@ describe('English pages', () => {
     const md = read('src/markdown.mjs');
     assert.match(md, /remarkSectionHeadings/);
     assert.match(md, /rehypeMarkers, rehypeMedia/);
-    assert.match(md, /globalThis\[LOCALE\] = 'en'/);
+    // The English renderer is chosen per entry (src/content/en/), not by build order.
+    assert.match(md, /const ENGLISH_FILE = \/\\\/src\\\/content\\\/en\\\/\//);
+    assert.match(md, /if \(!ENGLISH_FILE\.test\(String\(entry\.filePath\)\)\) return render\(entry\)/);
     // Chinese pages keep the Chinese pipeline.
     const markers = read('src/rehype-markers.mjs');
     assert.match(markers, /pageLang\(\)/);
