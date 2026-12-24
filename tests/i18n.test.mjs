@@ -84,6 +84,7 @@ describe('English pages', () => {
     assert.match(markers, /pageLang\(\)/);
     assert.match(read('src/rehype-media.mjs'), /pageLang\(\)/);
     // The English page renders the translation's own entry, not the Chinese one.
+    assert.match(read('src/lib.ts'), /getCollection\('en-daily'\)/);
     assert.match(read('src/lib.ts'), /return \{\s*\n\s*\.\.\.t,/);
   });
 
