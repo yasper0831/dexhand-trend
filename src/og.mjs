@@ -3,7 +3,7 @@
 import { SITE_NAME } from './site-name.mjs';
 
 /** Public GitHub Pages address, for copy that has to print the full URL (README, image). */
-export const PUBLIC_URL = 'https://yongchao-huangi.github.io/dexhand-trend/';
+export const PUBLIC_URL = 'https://yasper0831.github.io/dexhand-trend/';
 
 /** `public/og-image.png`, drawn by scripts/social-preview.html and served at the site root. */
 export const OG_IMAGE = { file: 'og-image.png', width: 1280, height: 640 };

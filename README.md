@@ -2,8 +2,8 @@
 
 A daily brief on dexterous hands, in Chinese and English.
 
-- 中文站：<https://yongchao-huangi.github.io/dexhand-trend/>
-- English site: <https://yongchao-huangi.github.io/dexhand-trend/en/>
+- 中文站：<https://yasper0831.github.io/dexhand-trend/>
+- English site: <https://yasper0831.github.io/dexhand-trend/en/>
 
 Each daily brief collects what was discussed about dexterous hands that day across X,
 Xiaohongshu, GitHub, arXiv and WeChat. Every item is a short summary with a link to the
@@ -24,7 +24,7 @@ To preview the production URLs (absolute links, canonical and preview image), bu
 the deployment site and base path:
 
 ```sh
-SITE=https://yongchao-huangi.github.io BASE=/dexhand-trend/ npm run build
+SITE=https://yasper0831.github.io BASE=/dexhand-trend/ npm run build
 ```
 
 ## Social preview image

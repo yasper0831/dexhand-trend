@@ -45,7 +45,7 @@ describe('site name', () => {
 
   it('names the RSS feed dex-trend', async () => {
     const xml = await getRssString(buildFeedOptions({
-      site: 'https://yongchao-huangi.github.io',
+      site: 'https://yasper0831.github.io',
       base: '/dexhand-trend/',
       items: [{ title: 'x', pubDate: new Date('2026-11-16T00:00:00Z'), description: 'd', link: itemPath('/dexhand-trend/', '2026-11-16') }],
     }));

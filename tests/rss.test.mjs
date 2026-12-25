@@ -5,7 +5,7 @@ import { getRssString } from '@astrojs/rss';
 import { feedSelfUrl, siteWithBase } from '../src/site-url.mjs';
 import { buildFeedOptions, itemPath } from '../src/feed.mjs';
 
-const ORIGIN = 'https://yongchao-huangi.github.io';
+const ORIGIN = 'https://yasper0831.github.io';
 const ROOT = `${ORIGIN}/dexhand-trend/`;
 
 describe('siteWithBase', () => {
@@ -53,11 +53,11 @@ describe('rss document', () => {
       items: [{ ...item, link: itemPath('/dexhand-trend/', '2026-11-16') }],
     }));
     assert.match(xml, new RegExp(`<link>${ROOT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</link>`));
-    assert.match(xml, /<atom:link\b[^>]*href="https:\/\/yongchao-huangi\.github\.io\/dexhand-trend\/rss\.xml"[^>]*rel="self"/);
+    assert.match(xml, /<atom:link\b[^>]*href="https:\/\/yasper0831\.github\.io\/dexhand-trend\/rss\.xml"[^>]*rel="self"/);
     assert.match(xml, /type="application\/rss\+xml"/);
     assert.match(xml, /<language>zh-CN<\/language>/);
-    assert.match(xml, /<link>https:\/\/yongchao-huangi\.github\.io\/dexhand-trend\/daily\/2026-11-16\/<\/link>/);
-    assert.match(xml, /<guid[^>]*>https:\/\/yongchao-huangi\.github\.io\/dexhand-trend\/daily\/2026-11-16\/<\/guid>/);
+    assert.match(xml, /<link>https:\/\/yasper0831\.github\.io\/dexhand-trend\/daily\/2026-11-16\/<\/link>/);
+    assert.match(xml, /<guid[^>]*>https:\/\/yasper0831\.github\.io\/dexhand-trend\/daily\/2026-11-16\/<\/guid>/);
     assert.equal(xml.includes(`<link>${ORIGIN}/</link>`), false);
     assert.equal(xml.includes('/dexhand-trend/dexhand-trend/'), false);
     const linked = [
