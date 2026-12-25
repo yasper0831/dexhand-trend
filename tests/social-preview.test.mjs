@@ -8,7 +8,7 @@ import { OG_IMAGE, PUBLIC_URL, ogDescription, openGraph } from '../src/og.mjs';
 import { SITE_NAME } from '../src/site-name.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ROOT_URL = 'https://yongchao-huangi.github.io/dexhand-trend/';
+const ROOT_URL = 'https://yasper0831.github.io/dexhand-trend/';
 const IMAGE_URL = `${ROOT_URL}og-image.png`;
 
 const page = (lang, { title = SITE_NAME, summary } = {}) => openGraph({
